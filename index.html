@@ -3,19 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101820">
-    <meta name="description" content="Find the official Steam client download and installation instructions.">
-    <title>Steam for desktop — download information</title>
+    <meta name="theme-color" content="#101923">
+    <meta
+      name="description"
+      content="Download the Steam client for Windows from this independent download page."
+    >
+    <title>Download Steam for Windows</title>
     <style>
       :root {
         color-scheme: dark;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #f3f6f8;
-        background: #101820;
+        color: #f4f7fa;
+        background: #101923;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        --muted: #a7b5c2;
+        --accent: #75c9e8;
       }
 
       * { box-sizing: border-box; }
@@ -25,8 +30,9 @@
         min-height: 100vh;
         margin: 0;
         background:
-          radial-gradient(ellipse at 75% 12%, rgb(33 95 122 / 28%), transparent 45%),
-          linear-gradient(145deg, #101820, #132532 65%, #101820);
+          radial-gradient(ellipse at 82% 18%, rgb(49 122 159 / 20%), transparent 38%),
+          radial-gradient(ellipse at 12% 92%, rgb(46 83 105 / 18%), transparent 40%),
+          #101923;
       }
 
       a { color: inherit; }
@@ -37,159 +43,299 @@
         flex-direction: column;
       }
 
-      header, main, footer {
-        width: min(100% - 40px, 1080px);
+      .wrap {
+        width: min(100% - 48px, 1120px);
         margin-inline: auto;
       }
 
-      header {
+      .topbar {
         display: flex;
+        min-height: 88px;
         align-items: center;
         justify-content: space-between;
-        padding-block: 28px;
+        border-bottom: 1px solid rgb(205 224 238 / 10%);
       }
 
-      .wordmark {
-        color: #f3f6f8;
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #f5f8fa;
         font-size: 15px;
         font-weight: 750;
-        letter-spacing: .14em;
+        letter-spacing: .13em;
         text-decoration: none;
         text-transform: uppercase;
       }
 
-      .official-link {
-        color: #c7d7e0;
-        font-size: 14px;
-        text-decoration-color: #5e8294;
-        text-underline-offset: 4px;
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid rgb(117 201 232 / 55%);
+        border-radius: 50%;
+        color: var(--accent);
+        font-size: 17px;
+        letter-spacing: 0;
+      }
+
+      .top-link {
+        color: #c4d2dc;
+        font-size: 13px;
+        text-decoration-color: #698293;
+        text-underline-offset: 5px;
       }
 
       main {
         display: grid;
         flex: 1;
         align-content: center;
-        justify-items: center;
-        padding-block: 56px 88px;
-        text-align: center;
+        padding-block: 84px 96px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, .76fr);
+        align-items: center;
+        gap: clamp(48px, 8vw, 112px);
       }
 
       .eyebrow {
-        margin: 0 0 18px;
-        color: #8bc5df;
+        margin: 0 0 20px;
+        color: var(--accent);
         font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .16em;
+        font-weight: 750;
+        letter-spacing: .18em;
         text-transform: uppercase;
       }
 
       h1 {
-        max-width: 720px;
+        max-width: 620px;
         margin: 0;
-        font-size: clamp(42px, 8vw, 76px);
+        font-size: clamp(48px, 7.5vw, 82px);
         font-weight: 720;
-        letter-spacing: -.055em;
-        line-height: 1.02;
+        letter-spacing: -.065em;
+        line-height: .98;
       }
 
       .intro {
-        max-width: 560px;
+        max-width: 510px;
         margin: 24px 0 0;
-        color: #bfccd3;
-        font-size: clamp(16px, 2vw, 19px);
-        line-height: 1.65;
+        color: #bbc8d1;
+        font-size: clamp(16px, 2vw, 18px);
+        line-height: 1.7;
       }
 
       .download {
         display: inline-flex;
-        min-height: 56px;
+        min-height: 58px;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        margin-top: 34px;
-        padding: 0 26px;
-        border: 1px solid #a6d9e8;
-        border-radius: 8px;
-        background: #a6d9e8;
+        gap: 14px;
+        margin-top: 32px;
+        padding: 0 24px;
+        border: 1px solid #8bd6ef;
+        border-radius: 6px;
+        background: #8bd6ef;
         color: #10232c;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 750;
         text-decoration: none;
         transition: background-color 160ms ease, transform 160ms ease;
       }
 
-      .download:hover { background: #c4eaf3; transform: translateY(-2px); }
-      .download:focus-visible, a:focus-visible { outline: 3px solid #f1c75b; outline-offset: 4px; }
+      .download:hover {
+        transform: translateY(-2px);
+        background: #b0e8f7;
+      }
 
-      .details {
+      .download:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #f4ca70;
+        outline-offset: 4px;
+      }
+
+      .download svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .meta {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px 24px;
-        margin-top: 18px;
-        color: #9eafb8;
+        gap: 8px 18px;
+        margin-top: 16px;
+        color: #9eafbb;
+        font-size: 12px;
+      }
+
+      .installer-card {
+        position: relative;
+        overflow: hidden;
+        padding: 28px;
+        border: 1px solid rgb(196 221 235 / 16%);
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgb(36 57 72 / 85%), rgb(20 32 43 / 94%));
+        box-shadow: 0 28px 80px rgb(0 0 0 / 24%);
+      }
+
+      .installer-card::before {
+        position: absolute;
+        top: -110px;
+        right: -90px;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgb(117 201 232 / 10%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 28px rgb(117 201 232 / 3%), 0 0 0 58px rgb(117 201 232 / 2%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .card-kicker {
+        position: relative;
+        margin: 0;
+        color: #a8bbc8;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .installer-name {
+        position: relative;
+        margin: 28px 0 24px;
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: -.025em;
+      }
+
+      .specs {
+        position: relative;
+        display: grid;
+        gap: 0;
+        margin: 0;
+      }
+
+      .specs div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 13px;
+        border-top: 1px solid rgb(205 224 238 / 11%);
         font-size: 13px;
+      }
+
+      .specs dt { color: #a9bac5; }
+      .specs dd { margin: 0; color: #eef4f7; text-align: right; }
+
+      .card-note {
+        position: relative;
+        margin: 22px 0 0;
+        color: #9eafbb;
+        font-size: 12px;
+        line-height: 1.65;
       }
 
       .notice {
-        width: min(100%, 620px);
-        margin-top: 52px;
+        max-width: 760px;
+        margin: 72px auto 0;
         padding: 18px 22px;
-        border: 1px solid rgb(177 201 213 / 20%);
-        border-radius: 10px;
-        background: rgb(9 17 23 / 35%);
-        color: #b6c4cb;
-        font-size: 13px;
-        line-height: 1.65;
-        text-align: left;
+        border-left: 2px solid #6bbbd9;
+        background: rgb(7 13 19 / 28%);
+        color: #aebdc7;
+        font-size: 12px;
+        line-height: 1.7;
       }
 
-      .notice strong { color: #eff5f7; }
+      .notice strong { color: #eff5f8; }
+      .notice a { text-underline-offset: 3px; }
 
       footer {
-        padding-block: 20px 26px;
-        border-top: 1px solid rgb(177 201 213 / 15%);
-        color: #8fa0a9;
-        font-size: 12px;
-        line-height: 1.6;
+        padding-block: 22px 28px;
+        border-top: 1px solid rgb(205 224 238 / 10%);
+        color: #8799a6;
+        font-size: 11px;
+        line-height: 1.7;
         text-align: center;
       }
 
+      @media (max-width: 760px) {
+        .hero { grid-template-columns: 1fr; gap: 48px; }
+        .installer-card { max-width: 520px; }
+        .notice { margin-top: 52px; }
+      }
+
       @media (max-width: 520px) {
-        header, main, footer { width: min(100% - 32px, 1080px); }
-        header { padding-block: 20px; }
-        .official-link { font-size: 12px; }
-        main { padding-block: 48px 64px; }
-        .notice { margin-top: 40px; }
+        .wrap { width: min(100% - 32px, 1120px); }
+        .topbar { min-height: 72px; }
+        .brand { gap: 9px; font-size: 13px; }
+        .brand-mark { width: 32px; height: 32px; }
+        .top-link { font-size: 11px; }
+        main { padding-block: 58px 68px; }
+        h1 { font-size: clamp(46px, 13vw, 64px); }
+        .installer-card { padding: 23px; }
+        .notice { margin-top: 42px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
       }
     </style>
   </head>
   <body>
     <div class="page">
-      <header>
-        <a class="wordmark" href="https://store.steampowered.com/" aria-label="Steam — official website">Steam</a>
-        <a class="official-link" href="https://store.steampowered.com/about/">Visit Steam's official site ↗</a>
+      <header class="topbar wrap">
+        <a class="brand" href="https://store.steampowered.com/" aria-label="Steam website">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Steam client</span>
+        </a>
+        <a class="top-link" href="https://store.steampowered.com/about/">Official Steam page <span aria-hidden="true">↗</span></a>
       </header>
 
-      <main>
-        <p class="eyebrow">The Steam client</p>
-        <h1>Your games.<br>All in one place.</h1>
-        <p class="intro">Install Steam to explore, buy, and play games, connect with friends, and keep your library close at hand.</p>
-        <a class="download" href="https://cdn.fastly.steamstatic.com/client/installer/SteamSetup.exe" rel="noopener">
-          Download for Windows
-          <span aria-hidden="true">↓</span>
-        </a>
-        <div class="details">
-          <span>Windows installer</span>
-          <span>Hosted on Steam's content delivery network</span>
-        </div>
+      <main class="wrap">
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Your library starts here</p>
+            <h1 id="page-title">Play more.<br>Find your next favorite.</h1>
+            <p class="intro">
+              Get the Steam desktop client to explore thousands of games, manage your library, and play with friends.
+            </p>
+            <a class="download" href="./SteamSetup.exe" download="SteamSetup.exe">
+              <span>Download for Windows</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3.75v11.5m0 0 4.25-4.25M12 15.25l-4.25-4.25M4.75 16.5v3h14.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="meta">
+              <span>Windows installer</span>
+              <span>SteamSetup.exe</span>
+            </div>
+          </div>
+
+          <aside class="installer-card" aria-label="Download details">
+            <p class="card-kicker">Desktop installer</p>
+            <p class="installer-name">Steam for Windows</p>
+            <dl class="specs">
+              <div><dt>File</dt><dd>SteamSetup.exe</dd></div>
+              <div><dt>Platform</dt><dd>Windows</dd></div>
+              <div><dt>Download</dt><dd>From this site</dd></div>
+            </dl>
+            <p class="card-note">After downloading, open the installer and follow the on-screen setup instructions.</p>
+          </aside>
+        </section>
+
         <aside class="notice">
-          <strong>Independent download page.</strong> This site is not operated by or affiliated with Valve. The download button links directly to the installer on Steam's CDN. For the official download page and support, visit <a href="https://store.steampowered.com/about/">store.steampowered.com/about</a>.
+          <strong>Independent download page.</strong> This site is not operated by or affiliated with Valve. The installer is provided as-is. For the official download, product information, and support, visit <a href="https://store.steampowered.com/about/">store.steampowered.com/about</a>.
         </aside>
       </main>
 
-      <footer>
-        Steam is a trademark of Valve Corporation. This independent page does not host or modify the Steam installer.
+      <footer class="wrap">
+        Steam is a trademark of Valve Corporation. This independent page is not endorsed by Valve.
       </footer>
     </div>
   </body>
